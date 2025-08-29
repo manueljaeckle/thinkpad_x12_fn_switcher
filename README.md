@@ -3,6 +3,13 @@ Because there is no option in the BIOS of the "Thinkpad" X12 to switch the FN-Ke
 
 This quickly put together repo contains the c-code to send the packet. Someone might find it useful (in my research I only found someone posting the captured packet, which at least sent me on the correct path).
 
+- [Prerequisites](#prerequisites)
+- [How To](#how-to)
+- [Making the Fn Key Remap Persistent](#Making-the-Fn-Key-Remap-Persistent)
+  - [Quick Install](#quick-install)
+  - [Manual Install](#manual-install)
+- [Disclaimer](#disclaimer)
+
 ## Prerequisites
 Prerequisites
 
@@ -51,8 +58,24 @@ Your Fn and Ctrl keys should now be swapped
 
 
 
-### Making the Fn Key Remap Persistent 
+### Making the Fn Key Remap Persistent
 (this section is copy pasted from ChatGPT but verified and with small adjustements)
+
+## Quick install
+
+Note that the quick install uses python and all dependencies are provided, so this should work on immutable distros like Fedora Silverblue, Universal Blue variants, etc.
+
+```
+curl -L https://github.com/manueljaeckle/thinkpad_x12_fn_switcher/raw/main/install.sh | sh
+```
+
+To uninstall, run:
+
+```
+curl -L https://github.com/manueljaeckle/thinkpad_x12_fn_switcher/raw/main/uninstall.sh | sh
+```
+
+## Manual Install
 
 By default, the Fn key remapping resets after unplugging the keyboard or rebooting. To make the remap permanent, we use udev rules to trigger the remapping program (x12_fn_switcher) whenever the keyboard is connected.
 📂 Step 1: Copy the Program to the Correct Location
@@ -115,3 +138,7 @@ sudo udevadm trigger
 ChatGPT helped me with the c stuff as I am not very familiar with hid and usb.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND...
+
+## Attribution
+
+Vendored dependency: https://github.com/apmorton/pyhidapi
